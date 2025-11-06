@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新华网新闻数据处理与分析系统</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 0;
+            margin-bottom: 2rem;
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa fa-newspaper-o"></i> 新华网新闻系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">功能</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">仪表盘</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">关于</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4">新华网新闻数据处理与分析系统</h1>
+            <p class="lead mb-5">实时爬取、清洗、分析和可视化新华网新闻数据</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-light btn-lg" onclick="showLogin()">
+                    <i class="fa fa-sign-in"></i> 登录
+                </button>
+                <button class="btn btn-outline-light btn-lg" onclick="showRegister()">
+                    <i class="fa fa-user-plus"></i> 注册
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container py-5">
+        <h2 class="text-center mb-5">系统功能</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <i class="fa fa-spider feature-icon"></i>
+                    <h5 class="card-title">数据爬取</h5>
+                    <p class="card-text">多线程/异步爬取新华网新闻数据，支持断点续爬和反爬策略</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <i class="fa fa-database feature-icon"></i>
+                    <h5 class="card-title">数据处理</h5>
+                    <p class="card-text">数据清洗、去重、缺失值处理和格式标准化</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <i class="fa fa-line-chart feature-icon"></i>
+                    <h5 class="card-title">数据可视化</h5>
+                    <p class="card-text">交互式图表展示，支持多种可视化类型和数据钻取</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <i class="fa fa-cogs feature-icon"></i>
+                    <h5 class="card-title">机器学习</h5>
+                    <p class="card-text">新闻分类、情感分析等机器学习算法应用</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <i class="fa fa-shield feature-icon"></i>
+                    <h5 class="card-title">用户管理</h5>
+                    <p class="card-text">安全的用户认证和角色权限管理</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <i class="fa fa-mobile feature-icon"></i>
+                    <h5 class="card-title">响应式设计</h5>
+                    <p class="card-text">完美支持桌面端、平板和移动设备</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="container py-5">
+        <h2 class="text-center mb-5">数据仪表盘</h2>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">新闻数据统计</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="newsChart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">系统状态</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><i class="fa fa-file-text-o"></i> 总新闻数</span>
+                                <span class="badge bg-primary rounded-pill">0</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><i class="fa fa-clock-o"></i> 今日新增</span>
+                                <span class="badge bg-success rounded-pill">0</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><i class="fa fa-line-chart"></i> 爬取进度</span>
+                                <span class="badge bg-info rounded-pill">0%</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><i class="fa fa-users"></i> 在线用户</span>
+                                <span class="badge bg-warning rounded-pill">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">© 2023 新华网新闻数据处理与分析系统</p>
+            <p class="small mt-1">基于Python开发，整合数据爬取、处理、分析与可视化</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+    <script>
+        // 简单的图表初始化
+        const ctx = document.getElementById('newsChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                    datasets: [{
+                        label: '新闻数量',
+                        data: [12, 19, 3, 5, 2, 3],
+                        backgroundColor: 'rgba(102, 126, 234, 0.6)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // 登录和注册模态框
+        function showLogin() {
+            alert('登录功能开发中...');
+        }
+
+        function showRegister() {
+            alert('注册功能开发中...');
+        }
+    </script>
+</body>
+</html>
